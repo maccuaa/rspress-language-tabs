@@ -15,8 +15,8 @@
   ],
   "catalog": {
     "@rspress/core": "2.0.8",
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "scripts": {
     "build": "bun run --filter rspress-language-tabs build",
