@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2](https://github.com/maccuaa/rspress-language-tabs/compare/v1.1.1...v1.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* include README and LICENSE in the published package ([3c41572](https://github.com/maccuaa/rspress-language-tabs/commit/3c415725fbb4ad1019589fa6f9ad6ae0003ccb0a))
+* support the Tabs API in @rspress/core 2.0.12 and later ([a3ab35b](https://github.com/maccuaa/rspress-language-tabs/commit/a3ab35b805ebc53e8511a804ad81b76cd1b116a3))
+
 ## [1.1.1](https://github.com/maccuaa/rspress-language-tabs/compare/v1.1.0...v1.1.1) (2026-02-09)
 
 
