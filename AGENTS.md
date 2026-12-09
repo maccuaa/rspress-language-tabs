@@ -64,11 +64,11 @@ rspress-language-tabs/
 ```
 LanguageTabs (Container)
   ├── Uses Rspress's <Tabs> component
-  ├── Maps children to extract language info
-  └── Renders language icons alongside tab labels
+  ├── Maps each LanguageTab child to a Rspress <Tab> and sets its `label`
+  └── The label renders the language icon alongside the tab text
 
 LanguageTab (Individual Tab)
-  └── Wraps Rspress's <Tab> component
+  └── Wraps Rspress's <Tab> component; inside LanguageTabs only its props are read
 ```
 
 ### Icon System
@@ -149,7 +149,7 @@ This is a **Bun workspace monorepo** following conventional patterns:
   "workspaces": {
     "packages": ["packages/*"],
     "catalog": {
-      "@rspress/core": "2.0.8"
+      "@rspress/core": "2.2.0"
     }
   }
   ```
@@ -285,6 +285,7 @@ bun run lint:commits  # Checks last 10 commits
 6. **`bun fmt` and scripts**: A `fmt` script in `package.json` shadows the built-in `bun fmt`. Use `format` and `format:check`.
 7. **Bun version**: `bun fmt` output can change between Bun versions, so the version is pinned in `packageManager` (read by `oven-sh/setup-bun` in CI).
 8. **MDX formatting**: Keep the `*.md`/`*.mdx` override in `bunfig.toml` (`embeddedLanguageFormatting = "off"`). Without it, `bun fmt` collapses code fences nested in `<LanguageTab>` and breaks the docs build.
+9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.
 
 ## Resources
 
