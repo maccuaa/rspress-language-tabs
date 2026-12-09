@@ -291,6 +291,7 @@ bun run lint:commits  # Checks last 10 commits
 8. **MDX formatting**: Keep the `*.md`/`*.mdx` override in `bunfig.toml` (`embeddedLanguageFormatting = "off"`). Without it, `bun fmt` collapses code fences nested in `<LanguageTab>` and breaks the docs build.
 9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.
 10. **release-please outputs**: The package is not at the repo root, so release-please-action only sets path-prefixed outputs (`packages/rspress-language-tabs--release_created`). The bare `release_created` is never set, which silently skipped the publish job for v1.1.1 (a GitHub release with no npm package). Always gate publishing on the prefixed output.
+11. **Package README and LICENSE**: They live at the repo root, but `npm publish` runs in `packages/rspress-language-tabs`, so a `prepack` script copies them in (the copies are gitignored). Without it a release ships with no README or license text. Don't add `repository.directory` to the package: npm resolves the README's relative links against it.
 
 ## Resources
 
