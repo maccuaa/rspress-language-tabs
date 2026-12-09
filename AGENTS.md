@@ -216,6 +216,8 @@ const languageToIconMap = {
    - Creates release PRs based on conventional commits
    - Tracks version in `packages/rspress-language-tabs/package.json`
    - Auto-publishes to npm from `packages/rspress-language-tabs` when merged
+   - Publish is gated on release-please's path-prefixed output `packages/rspress-language-tabs--release_created`
+   - Running the workflow manually with a `tag` input (e.g. `v1.1.2`) publishes that existing release tag and skips release-please. `dry_run` runs every step except the final `npm publish`
    - Uses npm Trusted Publishing (OIDC, no tokens needed)
 
 3. **deploy-website.yml**: Deploys documentation to GitHub Pages
@@ -232,6 +234,8 @@ const languageToIconMap = {
 3. Review the changelog in the PR
 4. Merge the release PR
 5. GitHub Action automatically publishes to npm
+
+If a release exists on GitHub but is missing from npm, run the **Release Please** workflow manually (Actions → Run workflow) with the release `tag`. Rehearse with `dry_run` first.
 
 **Do not**:
 
@@ -286,6 +290,7 @@ bun run lint:commits  # Checks last 10 commits
 7. **Bun version**: `bun fmt` output can change between Bun versions, so the version is pinned in `packageManager` (read by `oven-sh/setup-bun` in CI).
 8. **MDX formatting**: Keep the `*.md`/`*.mdx` override in `bunfig.toml` (`embeddedLanguageFormatting = "off"`). Without it, `bun fmt` collapses code fences nested in `<LanguageTab>` and breaks the docs build.
 9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.
+10. **release-please outputs**: The package is not at the repo root, so release-please-action only sets path-prefixed outputs (`packages/rspress-language-tabs--release_created`). The bare `release_created` is never set, which silently skipped the publish job for v1.1.1 (a GitHub release with no npm package). Always gate publishing on the prefixed output.
 
 ## Resources
 

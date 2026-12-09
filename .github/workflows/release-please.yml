@@ -3,17 +3,28 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Publish an existing release tag to npm (e.g. v1.1.2) instead of running release-please"
+        type: string
+        required: false
+      dry_run:
+        description: "With a tag: run every step except the final npm publish"
+        type: boolean
+        default: false
 jobs:
   release-please:
+    if: ${{ !inputs.tag }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
       id-token: write
     outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
+      # release-please prefixes outputs with the package path when it is not the repo root
+      release_created: ${{ steps.release.outputs['packages/rspress-language-tabs--release_created'] }}
+      tag_name: ${{ steps.release.outputs['packages/rspress-language-tabs--tag_name'] }}
     steps:
       - name: Release Please
         id: release
@@ -23,13 +34,16 @@ jobs:
 
   publish:
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created }}
+    # !cancelled() keeps this running when release-please is skipped (manual publish by tag)
+    if: ${{ !cancelled() && (needs.release-please.outputs.release_created == 'true' || inputs.tag) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -42,5 +56,6 @@ jobs:
         working-directory: packages/rspress-language-tabs
         run: npm pack --dry-run
       - name: Publish to npm
+        if: ${{ !inputs.dry_run }}
         working-directory: packages/rspress-language-tabs
         run: npm publish --provenance --access public
