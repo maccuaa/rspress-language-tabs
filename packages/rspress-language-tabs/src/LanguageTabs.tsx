@@ -73,33 +73,6 @@ export interface LanguageTabsProps {
   groupId?: string;
 }
 
-interface LanguageInfo {
-  language: string;
-  label: string;
-  icon: ReactNode;
-}
-
-function getLanguagesFromChildren(
-  children: ReactElement<LanguageTabProps>[],
-  isDark: boolean,
-): LanguageInfo[] {
-  return Children.map<LanguageInfo, ReactElement<LanguageTabProps>>(
-    children,
-    (child) => {
-      if (isValidElement(child) && child.props.language) {
-        const language = child.props.language;
-        const label = child.props.label || language;
-        return {
-          language,
-          label,
-          icon: getLanguageIcon(language, { isDark }),
-        };
-      }
-      return { language: "", label: "", icon: null };
-    },
-  ).filter((item: LanguageInfo): item is LanguageInfo => item.language !== "");
-}
-
 /**
  * Container component for displaying tabbed code examples with language icons.
  *
@@ -136,26 +109,36 @@ export function LanguageTabs({
     (child) => !(typeof child === "string" && child.trim() === ""),
   ) as unknown as ReactElement<LanguageTabProps>[];
 
-  const languages = getLanguagesFromChildren(children, isDark);
+  // Labels go on each <Tab> instead of Tabs' `values`: since @rspress/core
+  // 2.0.12 `values` only accepts `{ label, value }` objects, while a per-tab
+  // `label` works on every 2.x release.
+  const tabs = children
+    .filter((child) => isValidElement(child) && child.props.language)
+    .map((child) => {
+      const { language, label, children: content } = child.props;
 
-  return (
-    <Tabs
-      groupId={groupId ?? "language-tabs"}
-      values={languages.map(({ language, label, icon }) => (
-        <div
-          key={language}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            fontSize: 15,
-          }}
+      return (
+        <RspressTab
+          key={child.key}
+          label={
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                fontSize: 15,
+              }}
+            >
+              {getLanguageIcon(language, { isDark })}
+              <span style={{ marginLeft: 6, marginBottom: 2 }}>
+                {label || language}
+              </span>
+            </div>
+          }
         >
-          {icon}
-          <span style={{ marginLeft: 6, marginBottom: 2 }}>{label}</span>
-        </div>
-      ))}
-    >
-      {children}
-    </Tabs>
-  );
+          {content}
+        </RspressTab>
+      );
+    });
+
+  return <Tabs groupId={groupId ?? "language-tabs"}>{tabs}</Tabs>;
 }
