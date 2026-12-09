@@ -1,3 +1,5 @@
 node_modules
 dist
 doc_build
+packages/rspress-language-tabs/README.md
+packages/rspress-language-tabs/LICENSE
