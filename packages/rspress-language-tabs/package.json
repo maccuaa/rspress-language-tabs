@@ -46,7 +46,7 @@
     "@rspress/core": "^2.0.0"
   },
   "devDependencies": {
-    "@rslib/core": "1.1.1",
+    "@rslib/core": "1.1.2",
     "@rspress/core": "catalog:",
     "@tsconfig/node-lts": "26.0.1",
     "@types/node": "26.6.11",
