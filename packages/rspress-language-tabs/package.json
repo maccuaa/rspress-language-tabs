@@ -50,7 +50,7 @@
     "@rspress/core": "catalog:",
     "@tsconfig/node-lts": "26.0.1",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "react": "catalog:",
     "typescript": "7.0.2"
   }
