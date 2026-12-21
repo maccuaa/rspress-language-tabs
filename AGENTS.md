@@ -23,7 +23,7 @@ This ensures future AI assistants have accurate context about the project.
 
 - **Language**: TypeScript (ESM)
 - **Framework**: React 18/19
-- **Build Tool**: Rslib (Rspack-based)
+- **Build Tool**: Bun (`bun build --dts`)
 - **Package Manager**: Bun (version pinned via `packageManager` in the root `package.json`)
 - **Formatter**: `bun fmt` (Bun's built-in, Prettier-compatible formatter)
 - **Linter**: Biome (lint only)
@@ -47,9 +47,8 @@ rspress-language-tabs/
 │   ├── rspress-language-tabs/    # Main plugin package (published to npm)
 │   │   ├── src/                   # Plugin source code
 │   │   ├── dist/                  # Built output
-│   │   ├── package.json           # Plugin package config
-│   │   ├── tsconfig.json          # TypeScript config
-│   │   └── rslib.config.ts        # Build config
+│   │   ├── package.json           # Plugin package config and build script
+│   │   └── tsconfig.json          # TypeScript config
 │   └── website/                   # Documentation website
 │       ├── docs/                  # Documentation content
 │       ├── rspress.config.ts      # Rspress config
@@ -247,8 +246,7 @@ If a release exists on GitHub but is missing from npm, run the **Release Please*
 
 - `packages/rspress-language-tabs/src/languageIcons.tsx` - Icon utilities and mappings
 - `packages/rspress-language-tabs/src/LanguageTabs.tsx` - Main components
-- `packages/rspress-language-tabs/rslib.config.ts` - Plugin build configuration
-- `packages/rspress-language-tabs/package.json` - Plugin package config (published to npm)
+- `packages/rspress-language-tabs/package.json` - Plugin package config (published to npm) and build script
 - `packages/website/` - Documentation website
 - `commitlint.config.js` - Commit validation (uses @commitlint/config-conventional)
 - `release-please-config.json` - Release automation config
@@ -292,6 +290,7 @@ bun run lint:commits  # Checks last 10 commits
 9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.
 10. **release-please outputs**: The package is not at the repo root, so release-please-action only sets path-prefixed outputs (`packages/rspress-language-tabs--release_created`). The bare `release_created` is never set, which silently skipped the publish job for v1.1.1 (a GitHub release with no npm package). Always gate publishing on the prefixed output.
 11. **Package README and LICENSE**: They live at the repo root, but `npm publish` runs in `packages/rspress-language-tabs`, so a `prepack` script copies them in (the copies are gitignored). Without it a release ships with no README or license text. Don't add `repository.directory` to the package: npm resolves the README's relative links against it.
+12. **Plugin build**: `bun build --dts` (Bun 1.5.0 or later; older versions ignore `--dts` and write no declarations) type-checks `src`, bundles it into `dist/index.js` and writes one `.d.ts` per source file. `--packages external` keeps `react`, `@rspress/core` and `simple-icons` as imports. The `build` script deletes `dist/*.aot.ts`, which `--dts` writes and has no option to skip yet ([oven-sh/bun#51167](https://github.com/oven-sh/bun/issues/51167)). For now Bun leaves that file out anyway and warns that it has type errors (it checks it as `strict`); the warning doesn't fail the build.
 
 ## Resources
 
