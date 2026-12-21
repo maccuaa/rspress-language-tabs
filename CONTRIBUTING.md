@@ -36,7 +36,7 @@ This project uses [Bun](https://bun.sh/) as the package manager and runtime.
 
 ### Prerequisites
 
-- Bun 1.3.1 or higher
+- Bun 1.5.0 or higher
 - Node.js 20+ (for npm publishing)
 
 ### Install Dependencies
@@ -269,7 +269,6 @@ rspress-language-tabs/
 ├── commitlint.config.js          # Commit message validation
 ├── release-please-config.json    # Release automation config
 ├── .release-please-manifest.json # Current version tracking
-├── rslib.config.ts               # Rslib build configuration
 ├── tsconfig.json                 # TypeScript configuration
 ├── AGENTS.md                     # AI assistant technical context
 ├── CONTRIBUTING.md               # This file - contribution guidelines
@@ -280,7 +279,6 @@ rspress-language-tabs/
 
 - **`src/languageIcons.tsx`**: Contains the icon mapping, Simple Icons imports, dark mode color adjustment logic, and the `getLanguageIcon()` function
 - **`src/LanguageTabs.tsx`**: React components that wrap Rspress's built-in `<Tabs>` and `<Tab>` components
-- **`rslib.config.ts`**: Configures the build process using Rslib (Rspack-based bundler)
 - **`biome.json`**: Configures Biome for linting TypeScript/JavaScript/JSON (its formatter and import sorting are disabled)
 - **`bunfig.toml`**: Configures `bun fmt` (import sorting, ignored files, Markdown/MDX overrides)
 - **`commitlint.config.js`**: Enforces conventional commit format
