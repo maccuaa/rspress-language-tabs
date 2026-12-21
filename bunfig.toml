@@ -11,3 +11,146 @@ ignorePatterns = ["**/CHANGELOG.md"]
 [[fmt.overrides]]
 files = ["*.md", "*.mdx"]
 options = { printWidth = 100, proseWrap = "preserve", embeddedLanguageFormatting = "off" }
+
+[lint]
+
+# Rules that keep what Biome's recommended set (with its react domain) checked, on top of
+# Bun's defaults. Only what the defaults don't already do; each comment names the Biome rule.
+[lint.rules]
+# a11y
+"jsx-a11y/alt-text" = "error" # useAltText
+"jsx-a11y/anchor-ambiguous-text" = "error" # noAmbiguousAnchorText
+"jsx-a11y/anchor-has-content" = "error" # useAnchorContent
+"jsx-a11y/anchor-is-valid" = "error" # useValidAnchor
+"jsx-a11y/aria-activedescendant-has-tabindex" = "error" # useAriaActivedescendantWithTabindex
+"jsx-a11y/aria-props" = "error" # useValidAriaProps
+"jsx-a11y/aria-proptypes" = "error" # useValidAriaValues
+"jsx-a11y/aria-role" = "error" # useValidAriaRole
+"jsx-a11y/aria-unsupported-elements" = "error" # noAriaUnsupportedElements
+"jsx-a11y/autocomplete-valid" = "error" # useValidAutocomplete
+"jsx-a11y/click-events-have-key-events" = "error" # useKeyWithClickEvents
+"jsx-a11y/heading-has-content" = "error" # useHeadingContent
+"jsx-a11y/html-has-lang" = "error" # useHtmlLang
+"jsx-a11y/iframe-has-title" = "error" # useIframeTitle
+"jsx-a11y/img-redundant-alt" = "error" # noRedundantAlt
+"jsx-a11y/interactive-supports-focus" = "error" # useFocusableInteractive
+"jsx-a11y/label-has-associated-control" = "error" # noLabelWithoutControl
+"jsx-a11y/lang" = "error" # useValidLang
+"jsx-a11y/media-has-caption" = "error" # useMediaCaption
+"jsx-a11y/mouse-events-have-key-events" = "error" # useKeyWithMouseEvents
+"jsx-a11y/no-access-key" = "error" # noAccessKey
+"jsx-a11y/no-aria-hidden-on-focusable" = "error" # noAriaHiddenOnFocusable
+"jsx-a11y/no-autofocus" = ["error", { ignoreNonDOM = true }] # noAutofocus
+"jsx-a11y/no-distracting-elements" = "error" # noDistractingElements
+"jsx-a11y/no-interactive-element-to-noninteractive-role" = "error" # noInteractiveElementToNoninteractiveRole
+"jsx-a11y/no-noninteractive-element-to-interactive-role" = "error" # noNoninteractiveElementToInteractiveRole
+"jsx-a11y/no-noninteractive-tabindex" = "error" # noNoninteractiveTabindex
+"jsx-a11y/no-redundant-roles" = "error" # noRedundantRoles
+"jsx-a11y/no-static-element-interactions" = "error" # noStaticElementInteractions
+"jsx-a11y/prefer-tag-over-role" = "off" # useSemanticElements; off because it asks for <img> instead of <svg role="img">, which Biome allows
+"jsx-a11y/role-has-required-aria-props" = "error" # useAriaPropsForRole
+"jsx-a11y/role-supports-aria-props" = "error" # useAriaPropsSupportedByRole
+"jsx-a11y/scope" = "error" # noHeaderScope
+"jsx-a11y/tabindex-no-positive" = "error" # noPositiveTabindex
+"react/button-has-type" = "error" # useButtonType
+
+# complexity
+"@typescript-eslint/no-extraneous-class" = "warn" # noStaticOnlyClass
+"@typescript-eslint/no-useless-empty-export" = "warn" # noUselessEmptyExport
+"dot-notation" = "warn" # useLiteralKeys
+"no-extra-label" = "warn" # noUselessLabel
+"no-lone-blocks" = "warn" # noUselessLoneBlockStatements
+"no-sequences" = ["warn", { allowInParentheses = false }] # noCommaOperator
+"no-undef-init" = "warn" # noUselessUndefinedInitialization
+"no-unneeded-ternary" = "warn" # noUselessTernary
+"no-useless-computed-key" = "warn" # useLiteralKeys
+"no-useless-constructor" = "warn" # noUselessConstructor
+"no-useless-rename" = "warn" # noUselessRename
+"prefer-numeric-literals" = "warn" # useNumericLiterals
+"prefer-regex-literals" = "warn" # useRegexLiterals
+"prefer-rest-params" = "warn" # noArguments; Bun default: js: off, ts: warn, tsx: warn
+"react/jsx-no-useless-fragment" = ["warn", { allowExpressions = true }] # noUselessFragments
+"unicorn/no-static-only-class" = "warn" # noStaticOnlyClass
+"unicorn/no-useless-switch-case" = "warn" # noUselessSwitchCase
+"unicorn/prefer-array-flat-map" = "warn" # useFlatMap
+"unicorn/prefer-array-index-of" = "warn" # useIndexOf
+"unicorn/prefer-date-now" = "warn" # useDateNow
+"unicorn/prefer-math-min-max" = "warn" # useMathMinMax
+
+# correctness
+"no-case-declarations" = "error" # noSwitchDeclarations; Bun default: warn
+"no-constant-condition" = "error" # noConstantCondition; Bun default: warn
+"no-constructor-return" = "error" # noConstructorReturn
+"no-empty-character-class" = "error" # noEmptyCharacterClassInRegex; Bun default: warn
+"no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }] # noEmptyPattern; Bun default: warn
+"no-inner-declarations" = ["error", "both"] # noInnerDeclarations
+"no-loss-of-precision" = ["error", { ignoreDecimals = false }] # noPrecisionLoss; Bun default: error
+"no-nonoctal-decimal-escape" = "error" # noNonoctalDecimalEscape; Bun default: warn
+"no-self-assign" = "error" # noSelfAssign; Bun default: warn
+"no-use-before-define" = [
+  "error",
+  { functions = false, classes = false, variables = false, allowNamedExports = true },
+] # noInvalidUseBeforeDeclaration
+"oxc/bad-min-max-func" = "error" # noConstantMathMinMaxClamp
+"radix" = "warn" # useParseIntRadix
+"react-hooks/exhaustive-deps" = "error" # useExhaustiveDependencies; Bun default: js: off, ts: warn, tsx: warn
+"react/no-children-prop" = "error" # noChildrenProp
+"react/no-render-return-value" = "error" # noRenderReturnValue
+"react/void-dom-elements-no-children" = "error" # noVoidElementsWithChildren
+"require-yield" = "error" # useYield; Bun default: warn
+"unicorn/new-for-builtins" = "error" # noInvalidBuiltinInstantiation
+
+# performance
+"unicorn/prefer-dom-node-text-content" = "warn" # useDomNodeTextContent
+
+# security
+"no-eval" = "error" # noGlobalEval
+"no-script-url" = "error" # noScriptUrl
+"react/jsx-no-script-url" = "error" # noScriptUrl
+"react/no-danger" = "error" # noDangerouslySetInnerHtml
+"react/no-danger-with-children" = "error" # noDangerouslySetInnerHtmlWithChildren
+
+# style
+"@typescript-eslint/no-non-null-assertion" = "warn" # noNonNullAssertion
+"@typescript-eslint/prefer-function-type" = "warn" # useShorthandFunctionType
+"@typescript-eslint/prefer-literal-enum-member" = "warn" # useLiteralEnumMembers
+"import/enforce-node-protocol-usage" = ["warn", "always"] # useNodejsImportProtocol
+"no-array-constructor" = "warn" # useArrayLiterals; Bun default: js: off, ts: warn, tsx: warn
+"prefer-const" = "warn" # useConst; Bun default: js: off, ts: warn, tsx: warn
+"prefer-exponentiation-operator" = "warn" # useExponentiationOperator
+"prefer-template" = "warn" # useTemplate
+"unicorn/prefer-node-protocol" = "warn" # useNodejsImportProtocol
+
+# suspicious
+"@next/next/google-font-display" = "warn" # useGoogleFontDisplay
+"@typescript-eslint/adjacent-overload-signatures" = "warn" # useAdjacentOverloadSignatures
+"@typescript-eslint/no-invalid-void-type" = "warn" # noConfusingVoidType
+"@typescript-eslint/no-non-null-asserted-optional-chain" = "error" # noNonNullAssertedOptionalChain; Bun default: js: off, ts: warn, tsx: warn
+"@typescript-eslint/no-unsafe-declaration-merging" = "error" # noUnsafeDeclarationMerging; Bun default: js: off, ts: warn, tsx: warn
+"@typescript-eslint/prefer-namespace-keyword" = "error" # useNamespaceKeyword; Bun default: js: off, ts: warn, tsx: warn
+"array-callback-return" = ["error", { checkForEach = true, allowVoid = true }] # useIterableCallbackReturn
+"default-case-last" = "warn" # useDefaultSwitchClauseLast
+"eqeqeq" = ["error", "always", { null = "ignore" }] # noDoubleEquals
+"no-control-regex" = "error" # noControlCharactersInRegex; Bun default: warn
+"no-global-assign" = "error" # noGlobalAssign; Bun default: warn
+"no-irregular-whitespace" = "warn" # noIrregularWhitespace; Bun default: error
+"no-label-var" = "error" # noLabelVar
+"no-octal-escape" = "warn" # noOctalEscape
+"no-proto" = "warn" # noProto
+"no-self-compare" = "error" # noSelfCompare
+"no-shadow-restricted-names" = "error" # noShadowRestrictedNames; Bun default: warn
+"no-template-curly-in-string" = "warn" # noTemplateCurlyInString
+"prefer-object-has-own" = "warn" # noPrototypeBuiltins
+"react/jsx-no-comment-textnodes" = "error" # noCommentText
+"react/jsx-no-duplicate-props" = "error" # noDuplicateJsxProps
+"react/no-array-index-key" = "error" # noArrayIndexKey
+"react/no-string-refs" = "warn" # noReactStringRefs
+"unicorn/no-document-cookie" = "warn" # noDocumentCookie
+"unicorn/no-instanceof-array" = "warn" # useIsArray
+"unicorn/no-thenable" = "error" # noThenProperty
+
+# Bun turns this off in TypeScript files, but the type checker doesn't fail on unreachable code
+"no-unreachable" = "error" # noUnreachable; Bun default: js: warn, ts: off, tsx: off
+
+# Needs types, so bun lint type checks the TypeScript files first
+"@typescript-eslint/prefer-optional-chain" = "warn" # useOptionalChain

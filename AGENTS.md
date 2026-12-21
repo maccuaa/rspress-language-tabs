@@ -26,7 +26,7 @@ This ensures future AI assistants have accurate context about the project.
 - **Build Tool**: Bun (`bun build --dts`)
 - **Package Manager**: Bun (version pinned via `packageManager` in the root `package.json`)
 - **Formatter**: `bun fmt` (Bun's built-in, Prettier-compatible formatter)
-- **Linter**: Biome (lint only)
+- **Linter**: `bun lint` (Bun's built-in linter)
 - **Target**: Rspress v2.x
 - **Structure**: Monorepo with Bun workspaces
 
@@ -96,10 +96,10 @@ Color adjustment logic:
 
 ### Code Style
 
-This project formats everything with **`bun fmt`** and uses **Biome as a linter only**:
+This project formats everything with **`bun fmt`** and lints with **`bun lint`**, both built into Bun:
 
 - **`bun fmt`**: Formats TypeScript, JavaScript, JSON, YAML, TOML, Markdown, and MDX, and sorts imports
-- **Biome**: Lints TypeScript, JavaScript, and JSON. Its formatter and import sorting are disabled in `biome.json`
+- **`bun lint`**: Lints TypeScript and JavaScript with Bun's default rules plus the equivalents of Biome's recommended rules, which it replaced. Suppress a finding with `// eslint-disable-next-line <rule> -- <reason>` (`biome-ignore` comments do nothing)
 
 Use TypeScript for all source files, prefer functional components with hooks, and export types for public API.
 
@@ -108,14 +108,13 @@ Use TypeScript for all source files, prefer functional components with hooks, an
 ```bash
 bun run format              # Format all files with bun fmt
 bun run format:check        # Check formatting without writing changes
-bun run lint                # Check formatting (bun fmt) and lint code (Biome)
-bun run lint:js             # Run Biome linter on code
+bun run lint                # Check formatting (bun fmt) and lint code (bun lint)
+bun run lint:js             # Lint code with bun lint
 ```
 
 **Configuration Files:**
 
-- `bunfig.toml` - `[fmt]` section configures `bun fmt`: import sorting, ignored files (the auto-generated CHANGELOG.md), and Markdown/MDX overrides
-- `biome.json` - Biome configuration (linter only, formatter and assist disabled)
+- `bunfig.toml` - `[fmt]` section configures `bun fmt`: import sorting, ignored files (the auto-generated CHANGELOG.md), and Markdown/MDX overrides. `[lint]` section configures `bun lint`'s rules
 
 ### Commit Messages
 
@@ -207,7 +206,7 @@ const languageToIconMap = {
 1. **build.yaml**: Runs on PRs and pushes to main
    - Lints commit messages
    - Checks formatting (`bun fmt --check`)
-   - Runs Biome linter
+   - Lints code (`bun lint`)
    - Builds the plugin from `packages/rspress-language-tabs`
    - Verifies package contents
 
@@ -251,8 +250,7 @@ If a release exists on GitHub but is missing from npm, run the **Release Please*
 - `commitlint.config.js` - Commit validation (uses @commitlint/config-conventional)
 - `release-please-config.json` - Release automation config
 - `.release-please-manifest.json` - Current version tracking
-- `bunfig.toml` - Bun configuration (isolated linker, `bun fmt` settings)
-- `biome.json` - Biome linter configuration (formatter and assist disabled)
+- `bunfig.toml` - Bun configuration (isolated linker, `bun fmt` and `bun lint` settings)
 
 ## Common Tasks
 
@@ -284,8 +282,8 @@ bun run lint:commits  # Checks last 10 commits
 3. **Bun vs npm**: Use Bun for dev, but npm for publishing (configured in CI).
 4. **Conventional commits**: Commit validation runs in CI. Bad commits = failed build.
 5. **Release Please**: Only works with conventional commits. Random commits won't trigger releases.
-6. **`bun fmt` and scripts**: A `fmt` script in `package.json` shadows the built-in `bun fmt`. Use `format` and `format:check`.
-7. **Bun version**: `bun fmt` output can change between Bun versions, so the version is pinned in `packageManager` (read by `oven-sh/setup-bun` in CI).
+6. **`bun fmt`, `bun lint` and scripts**: A `fmt` or `lint` script in `package.json` shadows the built-in command. Formatting uses `format` and `format:check`, and `lint:js` runs `bun lint --no-script` so that the root `lint` script doesn't run instead. On Bun older than 1.5, which has no `bun lint`, `bun run lint` loops until you stop it.
+7. **Bun version**: `bun fmt` output and `bun lint` rules can change between Bun versions, so the version is pinned in `packageManager` (read by `oven-sh/setup-bun` in CI).
 8. **MDX formatting**: Keep the `*.md`/`*.mdx` override in `bunfig.toml` (`embeddedLanguageFormatting = "off"`). Without it, `bun fmt` collapses code fences nested in `<LanguageTab>` and breaks the docs build.
 9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.
 10. **release-please outputs**: The package is not at the repo root, so release-please-action only sets path-prefixed outputs (`packages/rspress-language-tabs--release_created`). The bare `release_created` is never set, which silently skipped the publish job for v1.1.1 (a GitHub release with no npm package). Always gate publishing on the prefixed output.

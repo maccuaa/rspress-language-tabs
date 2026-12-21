@@ -23,13 +23,12 @@
     "build:all": "bun run --filter '*' build",
     "dev": "bun run --filter rspress-language-tabs dev",
     "lint": "bun run format:check && bun run lint:js",
-    "lint:js": "biome lint .",
+    "lint:js": "bun lint --no-script .",
     "lint:commits": "commitlint --from-last-tag --to HEAD --verbose",
     "format": "bun fmt",
     "format:check": "bun fmt --check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0"
   }
