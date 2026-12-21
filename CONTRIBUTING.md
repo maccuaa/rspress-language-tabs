@@ -50,8 +50,8 @@ bun install
 ```bash
 bun run dev              # Build in watch mode
 bun run build            # Build the plugin
-bun run lint             # Check formatting (bun fmt) and lint code (Biome)
-bun run lint:js          # Run Biome linter on code
+bun run lint             # Check formatting (bun fmt) and lint code (bun lint)
+bun run lint:js          # Lint code with bun lint
 bun run lint:commits     # Validate commit messages (last 10 commits)
 bun run format           # Format all files with bun fmt
 bun run format:check     # Check formatting without writing changes
@@ -71,15 +71,14 @@ bun run build     # Build the website
 
 ### Code Style
 
-This project formats everything with **`bun fmt`** (Bun's built-in, Prettier-compatible formatter) and uses **Biome as a linter only**:
+This project formats everything with **`bun fmt`** (Bun's built-in, Prettier-compatible formatter) and lints with **`bun lint`** (Bun's built-in linter):
 
 - **`bun fmt`**: Formats TypeScript, JavaScript, JSON, YAML, TOML, Markdown, and MDX, and sorts imports
-- **Biome**: Lints TypeScript, JavaScript, and JSON. Its formatter and import sorting are disabled in `biome.json`
+- **`bun lint`**: Lints TypeScript and JavaScript
 
 **Configuration Files:**
 
-- `bunfig.toml` - `[fmt]` section configures `bun fmt`: import sorting, ignored files (the auto-generated CHANGELOG.md), and Markdown/MDX overrides
-- `biome.json` - Biome configuration (linter only, formatter and assist disabled)
+- `bunfig.toml` - `[fmt]` section configures `bun fmt`: import sorting, ignored files (the auto-generated CHANGELOG.md), and Markdown/MDX overrides. `[lint]` section configures `bun lint`'s rules
 
 **Code Style Guidelines:**
 
@@ -264,8 +263,7 @@ rspress-language-tabs/
 ├── .github/workflows/            # CI/CD pipelines
 │   ├── build.yaml                # Build, lint, and validation checks
 │   └── release-please.yml        # Automated releases
-├── biome.json                    # Biome linter config (formatter disabled)
-├── bunfig.toml                   # Bun config (includes bun fmt settings)
+├── bunfig.toml                   # Bun config (bun fmt and bun lint settings)
 ├── commitlint.config.js          # Commit message validation
 ├── release-please-config.json    # Release automation config
 ├── .release-please-manifest.json # Current version tracking
@@ -279,8 +277,7 @@ rspress-language-tabs/
 
 - **`src/languageIcons.tsx`**: Contains the icon mapping, Simple Icons imports, dark mode color adjustment logic, and the `getLanguageIcon()` function
 - **`src/LanguageTabs.tsx`**: React components that wrap Rspress's built-in `<Tabs>` and `<Tab>` components
-- **`biome.json`**: Configures Biome for linting TypeScript/JavaScript/JSON (its formatter and import sorting are disabled)
-- **`bunfig.toml`**: Configures `bun fmt` (import sorting, ignored files, Markdown/MDX overrides)
+- **`bunfig.toml`**: Configures `bun fmt` (import sorting, ignored files, Markdown/MDX overrides) and `bun lint`'s rules
 - **`commitlint.config.js`**: Enforces conventional commit format
 - **`release-please-config.json`**: Configures automated release generation
 
