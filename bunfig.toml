@@ -149,6 +149,24 @@ options = { printWidth = 100, proseWrap = "preserve", embeddedLanguageFormatting
 "unicorn/no-instanceof-array" = "warn" # useIsArray
 "unicorn/no-thenable" = "error" # noThenProperty
 
+# Bun turns these off in TypeScript files because the type checker reports them; kept because
+# CI doesn't type-check every file, and Biome checked them everywhere
+"constructor-super" = "error" # noInvalidConstructorSuper; Bun default: js: error, ts: off, tsx: off
+"getter-return" = "error" # useGetterReturn; Bun default: js: error, ts: off, tsx: off
+"no-class-assign" = "error" # noClassAssign; Bun default: js: error, ts: off, tsx: off
+"no-const-assign" = "error" # noConstAssign; Bun default: js: error, ts: off, tsx: off
+"no-dupe-args" = "error" # noDuplicateParameters; Bun default: js: error, ts: off, tsx: off
+"no-dupe-class-members" = "error" # noDuplicateClassMembers; Bun default: js: error, ts: off, tsx: off
+"no-dupe-keys" = "error" # noDuplicateObjectKeys; Bun default: js: error, ts: off, tsx: off
+"no-func-assign" = "error" # noFunctionAssign; Bun default: js: error, ts: off, tsx: off
+"no-import-assign" = "error" # noImportAssign; Bun default: js: error, ts: off, tsx: off
+"no-new-native-nonconstructor" = "error" # noInvalidBuiltinInstantiation; Bun default: js: error, ts: off, tsx: off
+"no-obj-calls" = "error" # noGlobalObjectCalls; Bun default: js: error, ts: off, tsx: off
+"no-setter-return" = "error" # noSetterReturn; Bun default: js: warn, ts: off, tsx: off
+"no-this-before-super" = "error" # noUnreachableSuper; Bun default: js: error, ts: off, tsx: off
+"no-unsafe-negation" = "error" # noUnsafeNegation; Bun default: js: error, ts: off, tsx: off
+"no-with" = "error" # noWith; Bun default: js: warn, ts: off, tsx: off
+
 # Bun turns this off in TypeScript files, but the type checker doesn't fail on unreachable code
 "no-unreachable" = "error" # noUnreachable; Bun default: js: warn, ts: off, tsx: off
 
