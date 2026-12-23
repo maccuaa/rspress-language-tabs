@@ -107,9 +107,10 @@ Use TypeScript for all source files, prefer functional components with hooks, an
 
 ```bash
 bun run format              # Format all files with bun fmt
-bun run format:check        # Check formatting without writing changes
-bun run lint                # Check formatting (bun fmt) and lint code (bun lint)
-bun run lint:js             # Lint code with bun lint
+bun run format --check      # Check formatting without writing changes
+bun run lint                # Lint code with bun lint
+bun run fix                 # Apply lint fixes, then format
+bun run ci                  # Check formatting, lint and build, as CI does
 ```
 
 **Configuration Files:**
@@ -265,8 +266,8 @@ Update catalog in root `package.json`, then run `bun install`.
 ### Fix Formatting and Lint Errors
 
 ```bash
-bun run format  # Fixes formatting
-bun run lint    # Checks formatting and lint errors
+bun run fix     # Applies lint fixes, then fixes formatting
+bun run ci      # Checks formatting, lint errors and the build
 ```
 
 ### Validate Commits Locally
@@ -282,7 +283,7 @@ bun run lint:commits  # Checks last 10 commits
 3. **Bun vs npm**: Use Bun for dev, but npm for publishing (configured in CI).
 4. **Conventional commits**: Commit validation runs in CI. Bad commits = failed build.
 5. **Release Please**: Only works with conventional commits. Random commits won't trigger releases.
-6. **`bun fmt`, `bun lint` and scripts**: A `fmt` or `lint` script in `package.json` shadows the built-in command. Formatting uses `format` and `format:check`, and `lint:js` runs `bun lint --no-script` so that the root `lint` script doesn't run instead. On Bun older than 1.5, which has no `bun lint`, `bun run lint` loops until you stop it.
+6. **`bun fmt`, `bun lint` and scripts**: A `fmt` or `lint` script in `package.json` shadows the built-in command. Formatting uses `format`, and the `lint` script runs `bun lint --no-script` so that it doesn't run itself instead. On Bun older than 1.5, which has no `bun lint`, `bun run lint` loops until you stop it.
 7. **Bun version**: `bun fmt` output and `bun lint` rules can change between Bun versions, so the version is pinned in `packageManager` (read by `oven-sh/setup-bun` in CI).
 8. **MDX formatting**: Keep the `*.md`/`*.mdx` override in `bunfig.toml` (`embeddedLanguageFormatting = "off"`). Without it, `bun fmt` collapses code fences nested in `<LanguageTab>` and breaks the docs build.
 9. **Rspress `Tabs` API**: Since `@rspress/core` 2.0.12, `Tabs`' `values` prop only accepts `{ label, value }` objects. Bare React nodes silently render blank tab labels with every panel showing the first tab's content. `LanguageTabs` therefore sets `label` on each `<Tab>` instead of passing `values`, which works across all 2.x releases. Keep the catalog on a current `@rspress/core` (Renovate PRs that fail the plugin build are a signal, not noise) so the build's type-check catches API changes like this.

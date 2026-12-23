@@ -50,11 +50,12 @@ bun install
 ```bash
 bun run dev              # Build in watch mode
 bun run build            # Build the plugin
-bun run lint             # Check formatting (bun fmt) and lint code (bun lint)
-bun run lint:js          # Lint code with bun lint
+bun run lint             # Lint code with bun lint
 bun run lint:commits     # Validate commit messages (last 10 commits)
 bun run format           # Format all files with bun fmt
-bun run format:check     # Check formatting without writing changes
+bun run format --check   # Check formatting without writing changes
+bun run fix              # Apply lint fixes, then format
+bun run ci               # Check formatting, lint and build, as CI does
 ```
 
 ### Website
@@ -100,8 +101,8 @@ This project formats everything with **`bun fmt`** (Bun's built-in, Prettier-com
    ```
 
 2. **Make your changes** following the code style:
-   - Run `bun run format` to auto-format your code
-   - Run `bun run lint` to check formatting and linting errors
+   - Run `bun run fix` to apply lint fixes and format your code
+   - Run `bun run ci` to check formatting, lint and build
    - TypeScript is required for all source files
 
 3. **Test your changes**:
