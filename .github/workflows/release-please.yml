@@ -50,8 +50,7 @@ jobs:
           node-version: "lts/*"
           registry-url: "https://registry.npmjs.org"
       - run: bun i --frozen-lockfile
-      - run: bun run lint
-      - run: bun run build
+      - run: bun run ci
       - name: Verify package contents
         working-directory: packages/rspress-language-tabs
         run: npm pack --dry-run

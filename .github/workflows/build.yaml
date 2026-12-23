@@ -25,8 +25,7 @@ jobs:
         if: github.event_name == 'push'
         run: bun run lint:commits
 
-      - run: bun run lint
-      - run: bun run build
+      - run: bun run ci
       - name: Verify package contents
         working-directory: packages/rspress-language-tabs
         run: bun pm pack --dry-run
