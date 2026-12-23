@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/maccuaa/rspress-language-tabs/compare/v1.1.2...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* build with bun build --dts instead of rslib ([1619710](https://github.com/maccuaa/rspress-language-tabs/commit/16197101e9da6bfc204e5bed81a72763e4d54cd1))
+
 ## [1.1.2](https://github.com/maccuaa/rspress-language-tabs/compare/v1.1.1...v1.1.2) (2026-12-09)
 
 
